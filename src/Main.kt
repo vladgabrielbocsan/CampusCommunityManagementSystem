@@ -1,14 +1,52 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 fun main() {
-    val name = "Kotlin"
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    println("Hello, " + name + "!")
 
-    for (i in 1..5) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        println("i = $i")
+    val seedData = SeedData()
+
+    val authenticationManager = AuthenticationManager(seedData)
+    val studentMenu = StudentMenu(seedData)
+    val administratorMenu = AdministratorMenu(seedData)
+
+    while (true) {
+
+        println("\n======================================")
+        println(" CAMPUS COMMUNITY MANAGEMENT SYSTEM")
+        println("======================================")
+        println("1. Student login")
+        println("2. Administrator login")
+        println("3. Exit")
+        println("--------------------------------------")
+
+        print("Choose an option (1-3): ")
+
+        when (readlnOrNull()?.trim()) {
+
+            "1" -> {
+
+                val student = authenticationManager.loginStudent()
+
+                if (student != null) {
+                    studentMenu.showMenu(student)
+                }
+            }
+
+            "2" -> {
+
+                val administrator =
+                    authenticationManager.loginAdministrator()
+
+                if (administrator != null) {
+                    administratorMenu.showMenu()
+                }
+            }
+
+            "3", null -> {
+                println("\nThank you for using the system.")
+                return
+            }
+
+            else -> {
+                println("Invalid option. Please choose 1-3.")
+            }
+        }
     }
 }
