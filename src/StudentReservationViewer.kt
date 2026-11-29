@@ -1,12 +1,12 @@
-
 class StudentReservationViewer(
     private val seedData: SeedData
 ) {
 
-    fun viewReservations() {
-        println("\n===== STUDENT RESERVATIONS =====")
+    fun viewReservations(student: Student) {
 
-        val student = findStudent() ?: return
+        println("\n===== STUDENT RESERVATIONS =====")
+        println("Student: ${student.fullName}")
+        println("Student ID: ${student.studentId}")
 
         val studentReservations = seedData.reservations.filter {
             it.student.studentId == student.studentId
@@ -24,10 +24,11 @@ class StudentReservationViewer(
         }
     }
 
-    fun cancelReservation() {
-        println("\n===== CANCEL EVENT RESERVATION =====")
+    fun cancelReservation(student: Student) {
 
-        val student = findStudent() ?: return
+        println("\n===== CANCEL EVENT RESERVATION =====")
+        println("Student: ${student.fullName}")
+        println("Student ID: ${student.studentId}")
 
         val studentReservations = seedData.reservations.filter {
             it.student.studentId == student.studentId
@@ -75,22 +76,8 @@ class StudentReservationViewer(
         println("Your reserved place has been released.")
     }
 
-    private fun findStudent(): Student? {
-        print("Enter your Student ID: ")
-        val studentId = readlnOrNull()?.trim().orEmpty()
-
-        val student = seedData.students.find {
-            it.studentId.equals(studentId, ignoreCase = true)
-        }
-
-        if (student == null) {
-            println("Student not found.")
-        }
-
-        return student
-    }
-
     private fun displayReservation(reservation: Reservation) {
+
         println("\nReservation ID: ${reservation.id}")
         println("Event ID: ${reservation.event.eventId}")
         println("Event: ${reservation.event.eventTitle}")

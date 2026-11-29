@@ -2,22 +2,11 @@ class StudentReservationManager(
     private val seedData: SeedData
 ) {
 
-    fun makeReservation() {
+    fun makeReservation(student: Student) {
+
         println("\n===== MAKE EVENT RESERVATION =====")
-
-        print("Enter your Student ID: ")
-        val studentId = readlnOrNull()?.trim().orEmpty()
-
-        val student = seedData.students.find {
-            it.studentId.equals(studentId, ignoreCase = true)
-        }
-
-        if (student == null) {
-            println("Student not found. Reservation failed.")
-            return
-        }
-
-        println("\nWelcome, ${student.fullName}!")
+        println("Student: ${student.fullName}")
+        println("Student ID: ${student.studentId}")
 
         println("\n===== UPCOMING EVENTS =====")
 
@@ -31,6 +20,7 @@ class StudentReservationManager(
         }
 
         for (event in upcomingEvents) {
+
             val activeCount = seedData.reservations.count {
                 it.event.eventId == event.eventId &&
                         it.status == ReservationStatus.ACTIVE

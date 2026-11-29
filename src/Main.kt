@@ -1,47 +1,51 @@
-
 fun main() {
+
     val seedData = SeedData()
 
-    val eventViewer = StudentEventViewer(seedData)
-    val reservationManager = StudentReservationManager(seedData)
-    val reservationViewer = StudentReservationViewer(seedData)
+    val authenticationManager = AuthenticationManager(seedData)
+    val studentMenu = StudentMenu(seedData)
+    val administratorMenu = AdministratorMenu(seedData)
 
-    var running = true
+    while (true) {
 
-    while (running) {
         println("\n======================================")
         println(" CAMPUS COMMUNITY MANAGEMENT SYSTEM")
         println("======================================")
-        println("         STUDENT MAIN MENU")
-        println("--------------------------------------")
-        println("1. View all community events")
-        println("2. Search community events")
-        println("3. Make an event reservation")
-        println("4. View my reservations")
-        println("5. Cancel a reservation")
-        println("6. Exit")
+        println("1. Student login")
+        println("2. Administrator login")
+        println("3. Exit")
         println("--------------------------------------")
 
-        print("Choose an option (1-6): ")
+        print("Choose an option (1-3): ")
 
         when (readlnOrNull()?.trim()) {
-            "1" -> eventViewer.viewAllEvents()
 
-            "2" -> eventViewer.searchEvents()
+            "1" -> {
 
-            "3" -> reservationManager.makeReservation()
+                val student = authenticationManager.loginStudent()
 
-            "4" -> reservationViewer.viewReservations()
+                if (student != null) {
+                    studentMenu.showMenu(student)
+                }
+            }
 
-            "5" -> reservationViewer.cancelReservation()
+            "2" -> {
 
-            "6" -> {
+                val administrator =
+                    authenticationManager.loginAdministrator()
+
+                if (administrator != null) {
+                    administratorMenu.showMenu()
+                }
+            }
+
+            "3", null -> {
                 println("\nThank you for using the system.")
-                running = false
+                return
             }
 
             else -> {
-                println("\nInvalid option. Please choose 1-6.")
+                println("Invalid option. Please choose 1-3.")
             }
         }
     }
