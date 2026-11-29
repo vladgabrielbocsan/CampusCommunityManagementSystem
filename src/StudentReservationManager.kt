@@ -1,4 +1,3 @@
-
 class StudentReservationManager(
     private val seedData: SeedData
 ) {
